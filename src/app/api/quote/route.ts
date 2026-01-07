@@ -141,7 +141,7 @@ const baseline = rawPrice;
     try {
       await resend.emails.send({
         from: 'onboarding@resend.dev', 
-        to: 'alexisyarber5@gmail.com', 
+        to: 'yarberco.leads@gmail.com', 
         subject: `🚗 New Lead: ${vehicleInfo.fullTitle} - ${name}`,
         html: `
           <div style="font-family: sans-serif; color: #333; max-width: 600px; border: 1px solid #eee; padding: 20px;">
