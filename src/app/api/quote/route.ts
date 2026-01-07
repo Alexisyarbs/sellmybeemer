@@ -140,7 +140,7 @@ const baseline = rawPrice;
     // 4. SEND EMAIL NOTIFICATION
     try {
       await resend.emails.send({
-        from: 'onboarding@resend.dev', 
+        from: 'leads@sellmybeemer.com', 
         to: 'yarberco.leads@gmail.com', 
         subject: `🚗 New Lead: ${vehicleInfo.fullTitle} - ${name}`,
         html: `
