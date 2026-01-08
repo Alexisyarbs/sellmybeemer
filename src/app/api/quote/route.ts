@@ -40,6 +40,19 @@ export async function POST(request: Request) {
       tiresAttached, name, email, phone , notes, exteriorDamageDetails, glassDamageDetails, panelsAttachedDetails, interiorDamageDetails, airbagsDeployedDetails
     } = body;
 
+    const zip = body.zipCode; // or body.zip
+    let cityName = "California";
+
+    try {
+      const zipResponse = await fetch(`https://api.zippopotam.us/us/${zip}`);
+      if (zipResponse.ok) {
+        const zipData = await zipResponse.json();
+        cityName = `${zipData.places[0]['place name']}`;
+      }
+    } catch (e) {
+      console.log("Zip lookup failed, defaulting to California");
+    }
+
     const vehicleInfo = await getVehicleInfo(vin);
 
     // 1. HARD STOPS (Business Rules)
@@ -118,6 +131,7 @@ const baseline = rawPrice;
         title_status: body.titleStatus,
         glass_damage: body.glassDamage,
         flood_fire: body.floodFire,
+        city: cityName,
         tires_attached: body.tiresAttached,
         exterior_damage: body.exteriorDamage,
         interior_damage: body.interiorDamage,
