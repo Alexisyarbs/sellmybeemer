@@ -37,6 +37,24 @@ export default function AdminDashboard() {
 
   const ADMIN_SECRET = "CA_BMW_2026"; 
 
+  // 1. Calculate Total Offer Volume (The "Pipeline")
+const totalOffers = leads.reduce((acc, lead) => acc + (Number(lead.offer_amount) || 0), 0);
+
+// 2. Count Pending Follow-ups
+const pendingLeads = leads.filter(lead => !lead.is_contacted).length;
+
+// 3. Find your "Hottest" California City
+const cityCounts: Record<string, number> = {};
+leads.forEach(lead => {
+  if (lead.city) {
+    cityCounts[lead.city] = (cityCounts[lead.city] || 0) + 1;
+  }
+});
+const hottestCity = Object.keys(cityCounts).reduce(
+  (a, b) => cityCounts[a] > cityCounts[b] ? a : b, 
+  "N/A"
+);
+
   useEffect(() => {
     if (authorized) fetchLeads();
   }, [authorized]);
@@ -84,6 +102,35 @@ export default function AdminDashboard() {
         <h1 className="text-4xl font-black italic uppercase tracking-tighter">Lead <span className="text-blue-500">Center</span></h1>
         <a href="https://vercel.com/alexisyarbs-projects/sellmybeemer/analytics?environment=all" target="_blank" className="bg-white text-black px-6 py-3 text-xs font-bold uppercase tracking-widest hover:bg-gray-200 transition">Vercel Traffic ↗</a>
       </div>
+
+      {/* STATS BAR */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+            {/* Card 1: Pipeline */}
+            <div className="bg-gray-900 border border-blue-900/50 p-6 rounded-xl shadow-xl">
+                <p className="text-gray-500 text-[10px] uppercase font-bold tracking-widest mb-1">Total Pipeline</p>
+                <div className="flex items-baseline gap-2">
+                <span className="text-3xl font-black text-white italic">${(totalOffers / 1000).toFixed(1)}k</span>
+                <span className="text-gray-600 text-xs font-bold">In Offers</span>
+                </div>
+            </div>
+
+            {/* Card 2: Pending */}
+            <div className="bg-gray-900 border border-blue-900/50 p-6 rounded-xl shadow-xl">
+                <p className="text-gray-500 text-[10px] uppercase font-bold tracking-widest mb-1">To Contact</p>
+                <div className="flex items-baseline gap-2">
+                <span className="text-3xl font-black text-orange-500 italic">{pendingLeads}</span>
+                <span className="text-gray-600 text-xs font-bold uppercase">Active Leads</span>
+                </div>
+            </div>
+
+            {/* Card 3: Top Region */}
+            <div className="bg-gray-900 border border-blue-900/50 p-6 rounded-xl shadow-xl">
+                <p className="text-gray-500 text-[10px] uppercase font-bold tracking-widest mb-1">Hottest CA City</p>
+                <div className="flex items-baseline gap-2">
+                <span className="text-2xl font-black text-green-500 italic uppercase truncate">{hottestCity}</span>
+                </div>
+            </div>
+            </div>
 
       <div className="grid gap-4">
         {leads.map((lead) => {
