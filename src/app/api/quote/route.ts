@@ -144,6 +144,7 @@ const baseline = rawPrice;
         panels_attached_details: body.panelsAttachedDetails,
         interior_damage_details: body.interiorDamageDetails,
         airbags_deployed_details: body.airbagsDeployedDetails,
+        vehicle: vehicleInfo.fullTitle,
 
         // Keep this for now as a backup if you want
         details: body 
