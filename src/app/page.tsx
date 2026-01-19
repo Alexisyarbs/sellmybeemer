@@ -143,7 +143,7 @@ const validateEmail = (email: string) => {
               <img 
                 src="/Beemer Logo_01.png" 
                 alt="Sell My Beemer Logo" 
-                className="h-12 md:h-20 w-auto object-contain" 
+                className="h-20 md:h-40 w-auto object-contain" 
               />
             </div>
 
